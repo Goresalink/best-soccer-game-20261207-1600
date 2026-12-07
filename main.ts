@@ -175,3 +175,19 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
     `(buildDossier stopped at the first it met: ${err.message})`,
   ].join('\n');
 }
+
+
+function summarizeOutput(): void {
+  const dossierPath = join(out, 'dossier.json');
+  let dossierBytes = 0;
+  if (existsSync(dossierPath)) {
+    dossierBytes = lstatSync(dossierPath).size;
+  }
+  const gameDir = join(out, 'game');
+  const shotsDir = join(out, 'screenshots');
+  const gameCount = existsSync(gameDir) ? readdirSync(gameDir).length : 0;
+  const shotCount = existsSync(shotsDir) ? readdirSync(shotsDir).length : 0;
+  console.log(`Output summary: dossier.json is ${dossierBytes} bytes, game/ holds ${gameCount} files, screenshots/ holds ${shotCount} files.`);
+}
+
+summarizeOutput();
