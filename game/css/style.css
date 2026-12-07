@@ -1,0 +1,66 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #0b1f14;
+  background-image: radial-gradient(ellipse at 50% 0%, #123524 0%, #0b1f14 70%);
+  color: #eaf5ec;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 12px;
+}
+#wrap { width: min(980px, 100%); }
+#topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #10291b; border: 1px solid #1e4d31; border-bottom: none;
+  border-radius: 10px 10px 0 0; padding: 8px 14px;
+}
+.team { font-weight: 800; letter-spacing: .06em; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.team .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 2px solid #fff3; }
+.team.home .dot { background: #2f7bff; }
+.team.away .dot { background: #ff4d4d; }
+#scoreboard { display: flex; align-items: baseline; gap: 10px; font-variant-numeric: tabular-nums; }
+#homeScore, #awayScore { font-size: 30px; font-weight: 900; line-height: 1; }
+.dash { font-size: 22px; font-weight: 700; color: #9db8a5; }
+#clock { font-size: 20px; font-weight: 800; background: #0b1f14; border: 1px solid #2a5a3c;
+  border-radius: 6px; padding: 2px 8px; margin-left: 6px; }
+#half { font-size: 12px; font-weight: 800; color: #ffd75e; letter-spacing: .08em; }
+#pitchWrap { position: relative; border: 1px solid #1e4d31; border-radius: 0 0 0 0; background: #14532d; }
+canvas { display: block; width: 100%; height: auto; }
+#banner {
+  position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%);
+  font-size: 64px; font-weight: 900; letter-spacing: .04em; color: #fff;
+  text-shadow: 0 4px 0 #0008, 0 0 32px #ffd75e88; pointer-events: none;
+  text-align: center; white-space: nowrap;
+}
+#banner small { display: block; font-size: 20px; letter-spacing: .2em; color: #ffd75e; margin-top: 6px; }
+#overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: #04120acc; border-radius: 0; padding: 20px; gap: 10px;
+}
+#overlay h1 { font-size: 44px; font-weight: 900; letter-spacing: .03em; }
+#overlay h2 { font-size: 18px; font-weight: 600; color: #bfe3c6; }
+#overlay .big { font-size: 26px; font-weight: 800; }
+#overlay button {
+  margin-top: 10px; font-size: 18px; font-weight: 800; cursor: pointer;
+  background: #ffd75e; color: #12230f; border: none; border-radius: 999px; padding: 12px 28px;
+}
+#overlay button:hover { background: #ffe98a; }
+#overlay .keys { font-size: 14px; color: #cfe8d4; line-height: 1.7; max-width: 560px; }
+.hidden { display: none !important; }
+#hint { font-size: 12px; color: #9db8a5; text-align: center; padding: 7px 4px 8px; background: #10291b; }
+#bottombar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #10291b; border: 1px solid #1e4d31; border-top: none;
+  border-radius: 0 0 10px 10px; padding: 8px 14px; font-size: 13px;
+}
+#staminaBox { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 11px; letter-spacing: .08em; }
+#staminaTrack { width: 140px; height: 10px; background: #0b1f14; border: 1px solid #2a5a3c; border-radius: 999px; overflow: hidden; }
+#staminaFill { height: 100%; width: 100%; background: linear-gradient(90deg, #37d67a, #ffd75e); transition: width .15s linear; }
+#msg { font-weight: 600; color: #ffd75e; text-align: center; flex: 1; }
+#stats { display: flex; gap: 14px; color: #bfe3c6; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  #banner { font-size: 40px; }
+  #overlay h1 { font-size: 30px; }
+  #stats { display: none; }
+}
